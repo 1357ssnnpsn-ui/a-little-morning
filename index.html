@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffe5ef"><title>A Little Morning</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--deep:#b84e79;--ink:#704458}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff8fb,#ffe6ef 55%,#fff3f7)}
+body:before,body:after{content:"♡";position:fixed;color:#ef9fbd;opacity:.2;font-size:180px;pointer-events:none}
+body:before{top:3%;left:4%;transform:rotate(-18deg)}body:after{bottom:0;right:3%;font-size:140px}
+.wrap{width:min(720px,92%);margin:30px auto;position:relative;z-index:1}.card{background:#ffffffeb;border:1px solid white;box-shadow:0 18px 55px #b84e791c;border-radius:28px;padding:clamp(22px,5vw,46px)}
+.center{text-align:center}.tiny{color:#c27896;font-size:.9rem}.title{font-size:clamp(2rem,7vw,3rem);line-height:1.4;color:var(--deep);margin:8px 0}.subtitle{line-height:2;color:#8a6173}
+button{border:0;border-radius:999px;padding:13px 25px;font:600 1rem Vazirmatn;cursor:pointer}.primary{color:white;background:linear-gradient(120deg,#ee8fb3,#d86f9b);box-shadow:0 8px 20px #df83a64d}.secondary{background:#fff0f5;color:var(--deep);border:1px solid #f8d3e0}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}.heart{font-size:48px;animation:pulse 1.8s infinite}@keyframes pulse{50%{transform:scale(1.13)}}
+.hidden{display:none!important}.progress{height:7px;background:#fbe2eb;border-radius:20px;overflow:hidden;margin:4px 0 25px}.bar{height:100%;width:0;background:linear-gradient(90deg,#f5b2ca,#d96f9a);transition:.3s}
+.step{font-size:.85rem;color:#c27896}.question{font-size:1.3rem;line-height:1.8;color:#78485d;margin:8px 0 20px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option{background:#fff7fa;border:1px solid #f5d6e2;color:#80556a;border-radius:16px;padding:14px;text-align:right}.option.selected{background:#ffe5ef;border-color:#df82a5}
+textarea{width:100%;border:1px solid #f0cbd9;border-radius:16px;padding:14px;font:inherit;color:var(--ink);background:#fffafd;min-height:100px}
+.note{font-size:.82rem;line-height:1.9;color:#946d80;background:#fff5f8;padding:12px 15px;border-radius:14px;margin-top:18px}
+.consent{display:flex;gap:10px;align-items:flex-start;text-align:right;line-height:1.9;font-size:.9rem;margin:18px 0}.consent input{margin-top:7px;accent-color:#d86f9b}
+.footer{text-align:center;color:#bd8da1;font-size:.8rem;margin:18px}.letter{background:linear-gradient(145deg,#fff7fa,#ffe5ef);border:1px solid #f8d3e0;border-radius:22px;padding:25px;line-height:2.2}
+@media(max-width:520px){.options{grid-template-columns:1fr}.wrap{margin:16px auto}.card{border-radius:23px}}
+</style></head><body><main class="wrap">
+<section class="card center" id="welcome"><div class="heart">♡</div><div class="tiny">یک شروع کوچک و صورتی</div><h1 class="title">صبح بخیر! ☀️</h1><p class="subtitle">امروز چند سؤال کوچولو داریم؛<br>فقط برای اینکه روزت با لبخند شروع بشه.</p><div class="actions"><button class="primary" id="start">شروع کنیم؟ 💗</button></div><p class="note">جواب دادن به سؤال‌ها کاملاً اختیاریه؛ هرکدوم رو دوست نداشتی می‌تونی رد کنی.</p></section>
+<section class="card hidden" id="quiz"><div class="progress"><div class="bar" id="bar"></div></div><div class="step" id="step"></div><h2 class="question" id="prompt"></h2><div id="choices" class="options"></div><div id="free" class="hidden"><textarea id="freeAnswer" maxlength="500" placeholder="اینجا بنویس..."></textarea></div><div class="actions"><button class="secondary" id="skip">رد کردن</button><button class="primary" id="next">بعدی 💕</button></div><p class="note" id="reaction">هر جوابی که بدی، جواب درست و غلطی وجود نداره. 🌷</p></section>
+<section class="card center hidden" id="done"><div class="heart">💌</div><h1 class="title">ممنون که جواب دادی!</h1><div class="letter">امیدوارم امروزت پر از اتفاق‌های قشنگ،<br>آرامش و لبخندهای از ته دل باشه. 🌸<br><br><strong>روزت قشنگ!</strong></div><p class="subtitle">یه روز خوب، با یه شروع خوب شروع می‌شه. 💗</p>
+<label class="consent"><input type="checkbox" id="consent"><span>اجازه می‌دم جواب‌هایی که دادم ذخیره بشن. سازنده این صفحه می‌تونه اون‌ها رو در پنل خصوصی خودش ببینه. این گزینه اختیاریه.</span></label>
+<button class="primary" id="saveConsent">ثبت انتخاب</button></section>
+<div class="footer">ساخته‌شده با کمی صورتی و کلی حس خوب ♡</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* پس از ساخت پروژه Supabase، این دو مقدار را جایگزین کنید. */
+const SUPABASE_URL="https://sajnbuztakmvvldddmiq.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_MioDv51z5B-oRFVAxNLfEA_aelgb7PD";
+const db=(SUPABASE_URL.startsWith("https://") && window.supabase)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const questions=[
+{q:"دیشب چطور خوابیدی؟",o:["خیلی خوب 😴","معمولی 🙂","خوابم کم بود 😅","هنوز خوابم میاد ☁️"]},
+{q:"امروز بیشتر دلت چی می‌خواد؟",o:["یه روز آروم 🌷","اتفاق هیجان‌انگیز ✨","خندیدن با دوستام 💗","کمی وقت برای خودم 🌙"]},
+{q:"چه چیزی زود حالت رو خوب می‌کنه؟",o:["موسیقی 🎧","حرف زدن با آدمای موردعلاقه","خوراکی خوشمزه 🍓","یه پیام قشنگ 💌"]},
+{q:"بیشتر کدوم زمان روز رو دوست داری؟",o:["صبح‌های خلوت ☀️","عصرهای طلایی 🌇","شب‌های آروم 🌙","بستگی به حالم داره"]},
+{q:"اگه امروز کاملاً آزاد باشی، چی کار می‌کنی؟",o:["فیلم یا سریال 🎬","بیرون می‌رم","استراحت می‌کنم 🧸","یه چیز جدید امتحان می‌کنم"]},
+{q:"بیشتر دوست داری چطور خوشحالت کنن؟",o:["با یه پیام غیرمنتظره 💌","با وقت گذاشتن","با یه سورپرایز کوچولو 🎁","با حرف‌های صادقانه"]},
+{q:"چه جور آهنگ‌هایی بیشتر به دلت می‌شینن؟",o:["آروم و احساسی 🎶","شاد و پرانرژی","قدیمی و خاطره‌انگیز","هرچی با حالم جور باشه"]},
+{q:"اگه همین الان می‌تونستی هرجا باشی، کجا رو انتخاب می‌کردی؟",o:["کنار دریا 🌊","توی طبیعت 🌿","یه کافه دنج ☕","یه شهر جدید 🗺️"]},
+{q:"چه چیزی باعث می‌شه به یه نفر اعتماد کنی؟",o:["صداقتش","اینکه به حرف‌هام گوش بده","رفتارش در طول زمان","اینکه کنار اون خودم باشم"]},
+{q:"یه آرزوی کوچیک برای امروزت چیه؟",free:true}
+];
+let index=0,answers=[];
+const $=id=>document.getElementById(id);
+function render(){let x=questions[index];$("step").textContent=`سؤال ${index+1} از ${questions.length}`;$("bar").style.width=`${index/questions.length*100}%`;$("prompt").textContent=x.q;$("choices").innerHTML="";$("free").classList.toggle("hidden",!x.free);$("freeAnswer").value="";$("choices").classList.toggle("hidden",!!x.free);if(x.o)x.o.forEach(v=>{let b=document.createElement("button");b.className="option";b.textContent=v;b.onclick=()=>{document.querySelectorAll(".option").forEach(z=>z.classList.remove("selected"));b.classList.add("selected");answers[index]=v};$("choices").appendChild(b)})}
+async function advance(skip=false){let x=questions[index];if(x.free)answers[index]=skip?"":$("freeAnswer").value.trim();else if(!skip&&!answers[index]){$("reaction").textContent="یکی رو انتخاب کن یا ردش کن. 🌸";return}else if(skip)answers[index]="";index++;if(index>=questions.length){$("quiz").classList.add("hidden");$("done").classList.remove("hidden");$("bar").style.width="100%";/* ذخیره فقط پس از انتخاب آگاهانه کاربر انجام می‌شود. */}else render()}
+let submitted=false; async function saveAnswers(){if(submitted)return;submitted=true;const consent=$("consent");if(!consent.checked){$("done").insertAdjacentHTML("beforeend",'<p class="note">پاسخ‌ها ذخیره نشدن؛ چون اجازه ذخیره‌سازی داده نشد.</p>');return}
+if(!db){$("done").insertAdjacentHTML("beforeend",'<p class="note">اتصال ذخیره‌سازی هنوز تنظیم نشده؛ پاسخ‌ها به جایی ارسال نشدن.</p>');return}
+const payload={answers:questions.map((q,i)=>({question:q.q,answer:answers[i]||""}))};
+const {error}=await db.from("morning_responses").insert({answers:payload.answers});
+$("done").insertAdjacentHTML("beforeend",error?'<p class="note">ذخیره پاسخ‌ها انجام نشد. می‌تونی همین‌جا تمومش کنی؛ ممنون از همراهیت. 💗</p>':'<p class="note">پاسخ‌هات با اجازه‌ات ذخیره شدن. ممنون! 💗</p>')}
+$("start").onclick=()=>{$("welcome").classList.add("hidden");$("quiz").classList.remove("hidden");render()};
+$("next").onclick=()=>advance(false);$("skip").onclick=()=>advance(true);
+$("saveConsent").onclick=()=>saveAnswers();
+</script>
+</body></html>
